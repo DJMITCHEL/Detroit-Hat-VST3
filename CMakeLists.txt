@@ -11,10 +11,17 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # JUCE
-set(JUCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/JUCE" CACHE PATH "Path to JUCE")
-if(NOT EXISTS "${JUCE_DIR}/modules/juce_core")
-    message(FATAL_ERROR "JUCE not found at ${JUCE_DIR}. Download JUCE 9.x from https://juce.com/get-juce and extract or set JUCE_DIR.")
+if(NOT DEFINED JUCE_DIR)
+    if(EXISTS "$ENV{GITHUB_WORKSPACE}/JUCE")
+        set(JUCE_DIR "$ENV{GITHUB_WORKSPACE}/JUCE")
+    else()
+        message(FATAL_ERROR "JUCE_DIR not defined and JUCE not found in GITHUB_WORKSPACE. Download JUCE 9.x from https://juce.com/get-juce and extract it to $ENV{GITHUB_WORKSPACE}/JUCE")
+    endif()
 endif()
+
+# Find JUCE
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/JUCE")
+find_package(JUCE 9 REQUIRED)
 
 # Find JUCE CMake
 find_package(JUCE REQUIRED PATHS "${JUCE_DIR}")
