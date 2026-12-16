@@ -61,8 +61,7 @@ jobs:
         run: |
           cmake -B build -S . `
             -DJUCE_DIR="JUCE" `
-            -G "Visual Studio 17 2022" `
-            -A x64 `
+            -G "Ninja" `
             -DCMAKE_BUILD_TYPE=Release
         shell: pwsh
 
