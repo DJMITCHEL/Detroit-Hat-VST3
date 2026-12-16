@@ -26,6 +26,11 @@ jobs:
         with:
           version: '3.28'
 
+      - name: Setup Visual Studio 2022
+        uses: microsoft/setup-msbuild@v2
+        with:
+          vs-version: '17.0'
+
       - name: Download JUCE 9
         run: |
           $url = "https://github.com/juce-framework/JUCE/releases/download/9.0.0/JUCE-9.0.0-windows.zip"
