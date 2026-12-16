@@ -9,7 +9,7 @@ on:
 jobs:
   build:
     name: Build VST3 (Windows)
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 30
 
     env:
@@ -26,18 +26,12 @@ jobs:
         with:
           version: '3.28'
 
-      - name: Setup Visual Studio 2022
-        uses: microsoft/setup-msbuild@v2
-        with:
-          vs-version: '17.0'
-
       - name: Download JUCE 9
         run: |
           $url = "https://github.com/juce-framework/JUCE/releases/download/9.0.0/JUCE-9.0.0-windows.zip"
           $output = "$env:RUNNER_TEMP\JUCE-9.0.0-windows.zip"
           Invoke-WebRequest -Uri $url -OutFile $output
           Expand-Archive -Path $output -DestinationPath "$env:RUNNER_TEMP\JUCE" -Force
-          # The extracted folder is typically named "JUCE-9.0.0"
           $extractedDir = Get-ChildItem "$env:RUNNER_TEMP\JUCE" -Directory | Select-Object -First 1
           if ($extractedDir) {
             Move-Item -Path $extractedDir.FullName -Destination "$env:GITHUB_WORKSPACE\JUCE" -Force
@@ -61,7 +55,8 @@ jobs:
         run: |
           cmake -B build -S . `
             -DJUCE_DIR="JUCE" `
-            -G "Ninja" `
+            -G "Visual Studio 17 2022" `
+            -A x64 `
             -DCMAKE_BUILD_TYPE=Release
         shell: pwsh
 
