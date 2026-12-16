@@ -1,0 +1,117 @@
+# Build directories
+build/
+Build/
+x64/
+Debug/
+Release/
+out/
+bin/
+obj/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+CMakeScripts/
+*.cmake
+cmake_install.cmake
+CTestTestfile.cmake
+_make/
+*.ninja
+build.ninja
+
+# Visual Studio
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.VC.opendb
+.vs/
+*.opendb
+
+# JUCE (downloaded separately, not committed)
+JUCE/
+modules/
+extras/
+juce_*/
+
+# VST3 output
+*.vst3
+*.vst3/
+VST3/
+*.dll
+*.so
+*.dylib
+*.component
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Compiled objects
+*.o
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.ipch
+*.aps
+*.ncb
+*.opt
+*.plg
+*.res
+*.rc2
+
+# Logs
+*.log
+*.log.*
+
+# Package managers
+packages/
+.nuget/
+packages.config
+
+# Testing
+TestResults/
+*.trx
+coverage/
+*.gcno
+*.gcda
+*.gcov
+
+# Clang / sanitizers
+*.san
+asan_*
+tsan_*
+msan_*
+
+# Local config (user-specific)
+local.properties
+local.config
+*.local
+
+# Audio files (large, user-provided)
+Samples/*.wav
+Samples/*.aiff
+Samples/*.aif
+Samples/*.flac
+Samples/*.ogg
+MIDI/*.mid
+MIDI/*.midi
+
+# Presets (user-generated)
+Presets/
+*.dhpreset

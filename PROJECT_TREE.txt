@@ -1,0 +1,51 @@
+DetroitHat/
+├── CMakeLists.txt
+├── README.md
+├── PROJECT_TREE.txt
+├── Source/
+│   ├── Core/
+│   │   ├── PluginProcessor.h
+│   │   ├── PluginProcessor.cpp
+│   │   ├── PluginEditor.h
+│   │   ├── PluginEditor.cpp
+│   │   ├── Parameters.h
+│   │   ├── Parameters.cpp
+│   │   ├── PatternManager.h
+│   │   ├── PatternManager.cpp
+│   │   ├── SampleManager.h
+│   │   ├── SampleManager.cpp
+│   │   ├── AudioEngine.h
+│   │   ├── AudioEngine.cpp
+│   │   ├── StateManager.h
+│   │   ├── StateManager.cpp
+│   │   ├── MidiUtils.h
+│   │   └── MidiUtils.cpp
+│   ├── Effects/
+│   │   ├── Saturation.h
+│   │   ├── Saturation.cpp
+│   │   ├── Compressor.h
+│   │   ├── Compressor.cpp
+│   │   ├── EQ.h
+│   │   └── EQ.cpp
+│   └── Editor/
+│       ├── LookAndFeel.h
+│       ├── LookAndFeel.cpp
+│       ├── TabBar.h
+│       ├── TabBar.cpp
+│       ├── SamplesTab.h
+│       ├── SamplesTab.cpp
+│       ├── MidiTab.h
+│       ├── MidiTab.cpp
+│       ├── PitchTab.h
+│       ├── PitchTab.cpp
+│       ├── MixerTab.h
+│       ├── MixerTab.cpp
+│       ├── MasterTab.h
+│       ├── MasterTab.cpp
+│       ├── Visualizers.h
+│       ├── Visualizers.cpp
+│       ├── ComponentFactory.h
+│       └── ComponentFactory.cpp
+├── Resources/
+├── MIDI/
+└── Samples/
